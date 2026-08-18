@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espaço Nails - Manicure Profissional</title>
+    <style>
+        :root {
+            --rosa-principal: #ff66b2;
+            --rosa-claro: #ffe6f2;
+            --preto: #1a1a1a;
+            --cinza-escuro: #2d2d2d;
+            --branco: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--preto);
+            color: var(--branco);
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho */
+        header {
+            background-color: var(--preto);
+            border-bottom: 3px solid var(--rosa-principal);
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            color: var(--rosa-principal);
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            color: var(--rosa-claro);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        /* Banner Principal */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1604654894610-df4906b1850a?q=80&w=1000&auto=format&fit=crop') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            color: var(--branco);
+            margin-bottom: 20px;
+        }
+
+        .hero h2 span {
+            color: var(--rosa-principal);
+        }
+
+        /* Botões */
+        .btn-whatsapp {
+            background-color: var(--rosa-principal);
+            color: var(--preto);
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(255, 102, 178, 0.4);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: var(--branco);
+            color: var(--preto);
+            transform: scale(1.05);
+        }
+
+        /* Serviços */
+        .servicos {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            color: var(--rosa-principal);
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .titulo-secao::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--rosa-principal);
+            margin: 10px auto 0;
+        }
+
+        .grid-servicos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card-servico {
+            background-color: var(--cinza-escuro);
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card-servico:hover {
+            transform: translateY(-5px);
+            border-color: var(--rosa-principal);
+        }
+
+        .card-servico h3 {
+            color: var(--rosa-principal);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card-servico p {
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        .preco {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--branco);
+        }
+
+        /* Galeria / Diferenciais */
+        .sobre {
+            background-color: var(--cinza-escuro);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .sobre-conteudo {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .sobre p {
+            font-size: 1.1rem;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+
+        /* Depoimentos */
+        .depoimentos {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .grid-depoimentos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card-depoimento {
+            background-color: var(--cinza-escuro);
+            padding: 20px;
+            border-left: 4px solid var(--rosa-principal);
+            border-radius: 4px;
+        }
+
+        .card-depoimento p {
+            font-style: italic;
+            color: #bbb;
+        }
+
+        .card-depoimento span {
+            display: block;
+            margin-top: 10px;
+            color: var(--rosa-principal);
+            font-weight: bold;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #0d0d0d;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+
+        footer p {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .redes-sociais a {
+            color: var(--rosa-principal);
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        .redes-sociais a:hover {
+            color: var(--branco);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .hero h2 { font-size: 2rem; }
+            .titulo-secao { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Topo da Página -->
+    <header>
+        <h1>Espaço Nails</h1>
+        <p>Manicure & Pedicure Profissional</p>
+    </header>
+
+    <!-- Banner de Destaque -->
+    <section class="hero">
+        <h2>Unhas Perfeitas, <span>Sua Autoestima Renovada!</span></h2>
+        <a href="https://wa.me/5500999999999?text=Olá! Gostaria de agendar um horário." target="_blank" class="btn-whatsapp">Agende seu Horário</a>
+    </section>
+
+    <!-- Seção de Serviços -->
+    <section class="servicos">
+        <h2 class="titulo-secao">Meus Serviços</h2>
+        <div class="grid-servicos">
+            <div class="card-servico">
+                <h3>Manicure Simples</h3>
+                <p>Cuticulagem perfeita, esmaltação tradicional e hidratação das mãos.</p>
+                <div class="preco">R$ 35,00</div>
+            </div>
+            <div class="card-servico">
+                <h3>Pedicure</h3>
+                <p>Cuidados completos para os pés, retirada de cutículas e esmaltação.</p>
+                <div class="preco">R$ 40,00</div>
+            </div>
+            <div class="card-servico">
+                <h3>Alongamento em Gel</h3>
+                <p>Unhas longas, resistentes e com acabamento ultra natural com gel premium.</p>
+                <div class="preco">R$ 120,00</div>
+            </div>
+            <div class="card-servico">
+                <h3>Blindagem</h3>
+                <p>Camada protetora para unhas naturais não lascarem, ideal para crescimento.</p>
+                <div class="preco">R$ 70,00</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre / Diferenciais -->
+    <section class="sobre">
+        <div class="sobre-conteudo">
+            <h2 class="titulo-secao">Por que nos escolher?</h2>
+            <p>Utilizamos materiais 100% esterilizados em autoclave, produtos de alta qualidade e as técnicas mais modernas do mercado para garantir a beleza e a saúde das suas unhas. Atendimento personalizado em um ambiente aconchegante feito para você relaxar.</p>
+            <a href="https://wa.me/5500999999999?text=Olá! Quero tirar uma dúvida." target="_blank" class="btn-whatsapp">Fale Comigo</a>
+        </div>
+    </section>
+
+    <!-- Seção de Depoimentos -->
+    <section class="depoimentos">
+        <h2 class="titulo-secao">O que dizem as clientes</h2>
+        <div class="grid-depoimentos">
+            <div class="card-depoimento">
+                <p>"O melhor alongamento que já fiz! Dura muito e o atendimento é impecável."</p>
+                <span>- Mariana Silva</span>
+            </div>
+            <div class="card-depoimento">
+                <p>"A limpeza e o cuidado com a biossegurança me dão total tranquilidade. Recomendo muito!"</p>
+                <span>- Amanda Oliveira</span>
+            </div>
+            <div class="card-depoimento">
+                <p>"A esmaltação dura a semana inteira intacta. Sou cliente fiel há mais de um ano."</p>
+                <span>- Camila Souza</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 Espaço Nails. Todos os direitos reservados.</p>
+        <div class="redes-sociais">
+            <a href="#" target="_blank">Instagram</a> | 
+            <a href="#" target="_blank">Facebook</a> | 
+            <a href="https://wa.me/5500999999999" target="_blank">WhatsApp</a>
+        </div>
+    </footer>
+
+</body>
+</html>
